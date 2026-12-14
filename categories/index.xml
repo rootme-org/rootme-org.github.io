@@ -1,40 +1,49 @@
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
-    <channel>
-        <title>Categories - Category - Root-Me Blog</title>
-        <link>https://blog.root-me.org/categories/</link>
-        <description>Categories - Category - Root-Me Blog</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>contact@root-me.org (Root-Me)</managingEditor>
-            <webMaster>contact@root-me.org (Root-Me)</webMaster><lastBuildDate>Wed, 07 May 2025 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://blog.root-me.org/categories/" rel="self" type="application/rss+xml" /><item>
-    <title>Writeups</title>
-    <link>https://blog.root-me.org/categories/writeups/</link>
-    <pubDate>Wed, 07 May 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/categories/writeups/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>Documentation</title>
-    <link>https://blog.root-me.org/categories/documentation/</link>
-    <pubDate>Sun, 01 Sep 2024 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/categories/documentation/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>Interview</title>
-    <link>https://blog.root-me.org/categories/interview/</link>
-    <pubDate>Fri, 19 Jan 2024 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/categories/interview/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>Misc</title>
-    <link>https://blog.root-me.org/categories/misc/</link>
-    <pubDate>Thu, 30 Mar 2023 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/categories/misc/</guid>
-    <description><![CDATA[]]></description>
-</item>
-</channel>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Categories on Root-Me Blog</title>
+		<link>https://blog.root-me.org/categories/</link>
+		<description>Recent content in Categories on Root-Me Blog</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+			<managingEditor>contact@root-me.org (Root-Me)</managingEditor>
+		
+		
+			<webMaster>contact@root-me.org (Root-Me)</webMaster>
+		
+		
+		
+			<lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://blog.root-me.org/categories/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Writeups</title>
+				<link>https://blog.root-me.org/categories/writeups/</link>
+				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/categories/writeups/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Documentation</title>
+				<link>https://blog.root-me.org/categories/documentation/</link>
+				<pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/categories/documentation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Interview</title>
+				<link>https://blog.root-me.org/categories/interview/</link>
+				<pubDate>Fri, 19 Jan 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/categories/interview/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Misc</title>
+				<link>https://blog.root-me.org/categories/misc/</link>
+				<pubDate>Thu, 30 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/categories/misc/</guid>
+				<description></description>
+			</item>
+	</channel>
 </rss>

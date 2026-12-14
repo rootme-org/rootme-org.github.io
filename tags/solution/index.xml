@@ -1,10 +1,18 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
-        <title>solution - Tag - Root-Me Blog</title>
+        <title>Solution - Tag - Root-Me Blog</title>
         <link>https://blog.root-me.org/tags/solution/</link>
-        <description>solution - Tag - Root-Me Blog</description>
+        <description>Solution - Tag - Root-Me Blog</description>
         <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>contact@root-me.org (Root-Me)</managingEditor>
-            <webMaster>contact@root-me.org (Root-Me)</webMaster><lastBuildDate>Wed, 07 May 2025 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://blog.root-me.org/tags/solution/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>contact@root-me.org (Root-Me)</webMaster><lastBuildDate>Mon, 14 Dec 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://blog.root-me.org/tags/solution/" rel="self" type="application/rss+xml" /><item>
+    <title>Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF</title>
+    <link>https://blog.root-me.org/posts/writeup_aae/</link>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 &#43;0000</pubDate>
+    <author>Nishacid</author>
+    <guid>https://blog.root-me.org/posts/writeup_aae/</guid>
+    <description><![CDATA[A satellite update fails an integrity check and a drone leaves its flight plan. Walk through both investigations from the 2026 French Air and Space Force recruitment CTF.]]></description>
+</item>
+<item>
     <title>Writeup - DGSE Recruitment CTF</title>
     <link>https://blog.root-me.org/posts/writeup_dgse/</link>
     <pubDate>Wed, 07 May 2025 00:00:00 &#43;0000</pubDate>

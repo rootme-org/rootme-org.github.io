@@ -1,88 +1,329 @@
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
-    <channel>
-        <title>Tags - Tag - Root-Me Blog</title>
-        <link>https://blog.root-me.org/tags/</link>
-        <description>Tags - Tag - Root-Me Blog</description>
-        <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>contact@root-me.org (Root-Me)</managingEditor>
-            <webMaster>contact@root-me.org (Root-Me)</webMaster><lastBuildDate>Wed, 07 May 2025 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://blog.root-me.org/tags/" rel="self" type="application/rss+xml" /><item>
-    <title>dgse</title>
-    <link>https://blog.root-me.org/tags/dgse/</link>
-    <pubDate>Wed, 07 May 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/dgse/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>solution</title>
-    <link>https://blog.root-me.org/tags/solution/</link>
-    <pubDate>Wed, 07 May 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/solution/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>writeup</title>
-    <link>https://blog.root-me.org/tags/writeup/</link>
-    <pubDate>Wed, 07 May 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/writeup/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>comcyber</title>
-    <link>https://blog.root-me.org/tags/comcyber/</link>
-    <pubDate>Mon, 31 Mar 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/comcyber/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>code snippet</title>
-    <link>https://blog.root-me.org/tags/code-snippet/</link>
-    <pubDate>Mon, 03 Feb 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/code-snippet/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>integer overflow</title>
-    <link>https://blog.root-me.org/tags/integer-overflow/</link>
-    <pubDate>Mon, 03 Feb 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/integer-overflow/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>stack overflow</title>
-    <link>https://blog.root-me.org/tags/stack-overflow/</link>
-    <pubDate>Mon, 03 Feb 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/stack-overflow/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>hop-by-hop</title>
-    <link>https://blog.root-me.org/tags/hop-by-hop/</link>
-    <pubDate>Fri, 03 Jan 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/hop-by-hop/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>ssrf</title>
-    <link>https://blog.root-me.org/tags/ssrf/</link>
-    <pubDate>Fri, 03 Jan 2025 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/ssrf/</guid>
-    <description><![CDATA[]]></description>
-</item>
-<item>
-    <title>Cross-Function-Reentrancy</title>
-    <link>https://blog.root-me.org/tags/cross-function-reentrancy/</link>
-    <pubDate>Tue, 03 Dec 2024 00:00:00 &#43;0000</pubDate>
-    <author>Root-Me</author>
-    <guid>https://blog.root-me.org/tags/cross-function-reentrancy/</guid>
-    <description><![CDATA[]]></description>
-</item>
-</channel>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tags on Root-Me Blog</title>
+		<link>https://blog.root-me.org/tags/</link>
+		<description>Recent content in Tags on Root-Me Blog</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+			<managingEditor>contact@root-me.org (Root-Me)</managingEditor>
+		
+		
+			<webMaster>contact@root-me.org (Root-Me)</webMaster>
+		
+		
+		
+			<lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://blog.root-me.org/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Aae</title>
+				<link>https://blog.root-me.org/tags/aae/</link>
+				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/aae/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Comcyber</title>
+				<link>https://blog.root-me.org/tags/comcyber/</link>
+				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/comcyber/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Solution</title>
+				<link>https://blog.root-me.org/tags/solution/</link>
+				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/solution/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Writeup</title>
+				<link>https://blog.root-me.org/tags/writeup/</link>
+				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/writeup/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Dgse</title>
+				<link>https://blog.root-me.org/tags/dgse/</link>
+				<pubDate>Wed, 07 May 2025 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/dgse/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Code Snippet</title>
+				<link>https://blog.root-me.org/tags/code-snippet/</link>
+				<pubDate>Mon, 03 Feb 2025 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/code-snippet/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Integer Overflow</title>
+				<link>https://blog.root-me.org/tags/integer-overflow/</link>
+				<pubDate>Mon, 03 Feb 2025 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/integer-overflow/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Stack Overflow</title>
+				<link>https://blog.root-me.org/tags/stack-overflow/</link>
+				<pubDate>Mon, 03 Feb 2025 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/stack-overflow/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Hop-by-Hop</title>
+				<link>https://blog.root-me.org/tags/hop-by-hop/</link>
+				<pubDate>Fri, 03 Jan 2025 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/hop-by-hop/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ssrf</title>
+				<link>https://blog.root-me.org/tags/ssrf/</link>
+				<pubDate>Fri, 03 Jan 2025 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/ssrf/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cross-Function-Reentrancy</title>
+				<link>https://blog.root-me.org/tags/cross-function-reentrancy/</link>
+				<pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/cross-function-reentrancy/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Vyper</title>
+				<link>https://blog.root-me.org/tags/vyper/</link>
+				<pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/vyper/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Web3</title>
+				<link>https://blog.root-me.org/tags/web3/</link>
+				<pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/web3/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Exhaustion</title>
+				<link>https://blog.root-me.org/tags/exhaustion/</link>
+				<pubDate>Tue, 05 Nov 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/exhaustion/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Memory</title>
+				<link>https://blog.root-me.org/tags/memory/</link>
+				<pubDate>Tue, 05 Nov 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/memory/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Like</title>
+				<link>https://blog.root-me.org/tags/like/</link>
+				<pubDate>Fri, 04 Oct 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/like/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Sql</title>
+				<link>https://blog.root-me.org/tags/sql/</link>
+				<pubDate>Fri, 04 Oct 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/sql/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Documentation</title>
+				<link>https://blog.root-me.org/tags/documentation/</link>
+				<pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/documentation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Write</title>
+				<link>https://blog.root-me.org/tags/write/</link>
+				<pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/write/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Geoide</title>
+				<link>https://blog.root-me.org/tags/geoide/</link>
+				<pubDate>Fri, 19 Jan 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/geoide/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Interview</title>
+				<link>https://blog.root-me.org/tags/interview/</link>
+				<pubDate>Fri, 19 Jan 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/interview/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Posts</title>
+				<link>https://blog.root-me.org/tags/posts/</link>
+				<pubDate>Fri, 19 Jan 2024 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/posts/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>E-Learning</title>
+				<link>https://blog.root-me.org/tags/e-learning/</link>
+				<pubDate>Thu, 30 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/e-learning/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Misc</title>
+				<link>https://blog.root-me.org/tags/misc/</link>
+				<pubDate>Thu, 30 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/misc/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Non-Technical</title>
+				<link>https://blog.root-me.org/tags/non-technical/</link>
+				<pubDate>Thu, 30 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/non-technical/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Tips</title>
+				<link>https://blog.root-me.org/tags/tips/</link>
+				<pubDate>Thu, 30 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/tips/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Challenge</title>
+				<link>https://blog.root-me.org/tags/challenge/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/challenge/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>CTF10k</title>
+				<link>https://blog.root-me.org/tags/ctf10k/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/ctf10k/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>DOM Clobbering</title>
+				<link>https://blog.root-me.org/tags/dom-clobbering/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/dom-clobbering/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>LFI</title>
+				<link>https://blog.root-me.org/tags/lfi/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/lfi/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Protocol Confusion</title>
+				<link>https://blog.root-me.org/tags/protocol-confusion/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/protocol-confusion/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Prototype Poisoning</title>
+				<link>https://blog.root-me.org/tags/prototype-poisoning/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/prototype-poisoning/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SQLi</title>
+				<link>https://blog.root-me.org/tags/sqli/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/sqli/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Writeups</title>
+				<link>https://blog.root-me.org/tags/writeups/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/writeups/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>XSS</title>
+				<link>https://blog.root-me.org/tags/xss/</link>
+				<pubDate>Thu, 02 Mar 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/xss/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Discord</title>
+				<link>https://blog.root-me.org/tags/discord/</link>
+				<pubDate>Tue, 28 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/discord/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Couche Transport</title>
+				<link>https://blog.root-me.org/tags/couche-transport/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/couche-transport/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Dom-Based</title>
+				<link>https://blog.root-me.org/tags/dom-based/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/dom-based/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>MPTCP</title>
+				<link>https://blog.root-me.org/tags/mptcp/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/mptcp/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Reflected</title>
+				<link>https://blog.root-me.org/tags/reflected/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/reflected/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Response Splitting</title>
+				<link>https://blog.root-me.org/tags/response-splitting/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/response-splitting/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Stored</title>
+				<link>https://blog.root-me.org/tags/stored/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/stored/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>TCP</title>
+				<link>https://blog.root-me.org/tags/tcp/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/tcp/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>UDP</title>
+				<link>https://blog.root-me.org/tags/udp/</link>
+				<pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><author>contact@root-me.org (Root-Me)</author>
+				<guid>https://blog.root-me.org/tags/udp/</guid>
+				<description></description>
+			</item>
+	</channel>
 </rss>

@@ -4,20 +4,26 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>Root-Me CTF 10k - The White Rabbit - Root-Me Blog</title><meta name="Description" content="Root Me allows everyone to test and improve their knowledge in computer security and hacking. Legal. Free. Realistic."><meta property="og:title" content="Root-Me CTF 10k - The White Rabbit" />
-<meta property="og:description" content="Writeup of the &lsquo;The White Rabbit&rsquo; challenge during the Root-Me CTF 10k" />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://blog.root-me.org/posts/writeup_ctf10k_the_white_rabbit/" /><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2023-02-28T00:00:00+00:00" />
-<meta property="article:modified_time" content="2023-02-28T00:00:00+00:00" /><meta property="og:site_name" content="Root-Me Blog" />
+        <title>Root-Me CTF 10k - The White Rabbit - Root-Me Blog</title><meta name="Description" content="Root Me allows everyone to test and improve their knowledge in computer security and hacking. Legal. Free. Realistic."><meta property="og:url" content="https://blog.root-me.org/posts/writeup_ctf10k_the_white_rabbit/">
+	<meta property="og:site_name" content="Root-Me Blog">
+	<meta property="og:title" content="Root-Me CTF 10k - The White Rabbit">
+	<meta property="og:description" content="Writeup of the ‘The White Rabbit’ challenge during the Root-Me CTF 10k">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-02-28T00:00:00+00:00">
+		<meta property="article:modified_time" content="2023-02-28T00:00:00+00:00">
+		<meta property="article:tag" content="Writeups">
+		<meta property="article:tag" content="CTF10k">
+		<meta property="article:tag" content="Discord">
+		<meta property="article:tag" content="Challenge">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Root-Me CTF 10k - The White Rabbit"/>
-<meta name="twitter:description" content="Writeup of the &lsquo;The White Rabbit&rsquo; challenge during the Root-Me CTF 10k"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Root-Me CTF 10k - The White Rabbit">
+	<meta name="twitter:description" content="Writeup of the ‘The White Rabbit’ challenge during the Root-Me CTF 10k">
+			<meta name="twitter:site" content="@rootme_org">
 <meta name="application-name" content="Root-Me Blog">
-<meta name="apple-mobile-web-app-title" content="Root-Me Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://blog.root-me.org/posts/writeup_ctf10k_the_white_rabbit/" /><link rel="prev" href="https://blog.root-me.org/posts/writeup_ctf10k_cheshire_cat/" /><link rel="next" href="https://blog.root-me.org/posts/writeup_ctf10k_simple_login/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<meta name="apple-mobile-web-app-title" content="Root-Me Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" type="image/png" href="/favicon.png"><link rel="canonical" href="https://blog.root-me.org/posts/writeup_ctf10k_the_white_rabbit/" /><link rel="prev" href="https://blog.root-me.org/posts/writeup_ctf10k_cheshire_cat/" /><link rel="next" href="https://blog.root-me.org/posts/writeup_ctf10k_simple_login/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
     {
@@ -203,14 +209,14 @@ Now that we understand a little better how our application reacts, let&rsquo;s t
 </span></span><span class="line"><span class="cl"><span class="n">load_dotenv</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># Bot status and activity</span>
-</span></span><span class="line"><span class="cl"><span class="nd">@bot</span><span class="o">.</span><span class="n">event</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@bot.event</span>
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">def</span> <span class="nf">on_ready</span><span class="p">():</span>
 </span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Ready !&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="n">activity</span> <span class="o">=</span> <span class="n">discord</span><span class="o">.</span><span class="n">Game</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;No time to say hello, goodbye. I&#39;m late, late, late&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="k">await</span> <span class="n">bot</span><span class="o">.</span><span class="n">change_presence</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Status</span><span class="o">.</span><span class="n">online</span><span class="p">,</span> <span class="n">activity</span><span class="o">=</span><span class="n">activity</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># Help command function</span>
-</span></span><span class="line"><span class="cl"><span class="nd">@bot</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;help&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@bot.command</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;help&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">def</span> <span class="nf">help_cmd</span><span class="p">(</span><span class="n">ctx</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">ctx</span><span class="p">:</span>
 </span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="n">ctx</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">&#34;&#34;&#34;</span><span class="se">\n</span><span class="s2">**You can use theses commands :**
@@ -219,7 +225,7 @@ Now that we understand a little better how our application reacts, let&rsquo;s t
 </span></span><span class="line"><span class="cl">        <span class="k">await</span> <span class="n">ctx</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">&#34;Please use !help to have list of commands&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># Ping command function</span>
-</span></span><span class="line"><span class="cl"><span class="nd">@bot</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;ping&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nd">@bot.command</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;ping&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">def</span> <span class="nf">ping</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">parameter</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">parameter</span><span class="p">:</span>
 </span></span><span class="line"><span class="cl">        <span class="n">sh</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;ping -c 3 challenge</span><span class="si">{</span><span class="n">parameter</span><span class="si">}</span><span class="s2">.root-me.org&#34;</span>
@@ -352,7 +358,7 @@ By the way, I greatly thank <a href="https://thinkloveshare.com" target="_blank"
     </div>
 
     <div class="post-info-more">
-        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/writeups/">writeups</a>,&nbsp;<a href="/tags/ctf10k/">CTF10k</a>,&nbsp;<a href="/tags/discord/">Discord</a>,&nbsp;<a href="/tags/challenge/">Challenge</a></section>
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/writeups/">Writeups</a>,&nbsp;<a href="/tags/ctf10k/">CTF10k</a>,&nbsp;<a href="/tags/discord/">Discord</a>,&nbsp;<a href="/tags/challenge/">Challenge</a></section>
         <section>
             <span><a href="javascript:void(0);" onclick="window.history.back();">Back</a></span>&nbsp;|&nbsp;<span><a href="/">Home</a></span>
         </section>
@@ -363,7 +369,7 @@ By the way, I greatly thank <a href="https://thinkloveshare.com" target="_blank"
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://root-me.org" target="_blank">Root-Me</a></span>&nbsp;|&nbsp;<span class="license">contact@root-me.org | <a href='/privacy/'>Privacy</a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://root-me.org" target="_blank">Root-Me</a></span>&nbsp;|&nbsp;<span class="license">contact@root-me.org | <a href='/privacy/'>Privacy</a></span></div>
         </div>
     </footer></div>
 

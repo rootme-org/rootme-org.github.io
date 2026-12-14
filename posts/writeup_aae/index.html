@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF - Root-Me Blog</title><meta name="Description" content="Root Me allows everyone to test and improve their knowledge in computer security and hacking. Legal. Free. Realistic."><meta property="og:url" content="https://blog.root-me.org/posts/writeup_aae/">
+	<meta property="og:site_name" content="Root-Me Blog">
+	<meta property="og:title" content="Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF">
+	<meta property="og:description" content="A satellite update fails an integrity check and a drone leaves its flight plan. Walk through both investigations from the 2026 French Air and Space Force recruitment CTF.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-14T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-14T00:00:00+00:00">
+		<meta property="article:tag" content="Comcyber">
+		<meta property="article:tag" content="Aae">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="Solution">
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF">
+	<meta name="twitter:description" content="A satellite update fails an integrity check and a drone leaves its flight plan. Walk through both investigations from the 2026 French Air and Space Force recruitment CTF.">
+			<meta name="twitter:site" content="@rootme_org">
+<meta name="application-name" content="Root-Me Blog">
+<meta name="apple-mobile-web-app-title" content="Root-Me Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" type="image/png" href="/favicon.png"><link rel="canonical" href="https://blog.root-me.org/posts/writeup_aae/" /><link rel="prev" href="https://blog.root-me.org/posts/writeup_dgse/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https:\/\/blog.root-me.org\/posts\/writeup_aae\/"
+        },"genre": "posts","keywords": "comcyber, aae, writeup, solution","wordcount":  1789 ,
+        "url": "https:\/\/blog.root-me.org\/posts\/writeup_aae\/","datePublished": "2026-12-14T00:00:00+00:00","dateModified": "2026-12-14T00:00:00+00:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "Nishacid"
+            },"description": ""
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('light' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'light' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="Root-Me Blog"><img
+        class="lazyload logo"
+        src="/svg/loading.min.svg"
+        data-src="https://www.root-me.org/IMG/logo/siteon0.svg"
+        data-srcset="https://www.root-me.org/IMG/logo/siteon0.svg, https://www.root-me.org/IMG/logo/siteon0.svg 1.5x, https://www.root-me.org/IMG/logo/siteon0.svg 2x"
+        data-sizes="auto"
+        alt="https://www.root-me.org/IMG/logo/siteon0.svg"
+        title="https://www.root-me.org/IMG/logo/siteon0.svg" />Root-Me Blog</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> Posts </a><a class="menu-item" href="/tags/"> Tags </a><a class="menu-item" href="/categories/"> Categories </a><span class="menu-item delimiter"></span><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="Root-Me Blog"><img
+        class="lazyload logo"
+        src="/svg/loading.min.svg"
+        data-src="https://www.root-me.org/IMG/logo/siteon0.svg"
+        data-srcset="https://www.root-me.org/IMG/logo/siteon0.svg, https://www.root-me.org/IMG/logo/siteon0.svg 1.5x, https://www.root-me.org/IMG/logo/siteon0.svg 2x"
+        data-sizes="auto"
+        alt="https://www.root-me.org/IMG/logo/siteon0.svg"
+        title="https://www.root-me.org/IMG/logo/siteon0.svg" />Root-Me Blog</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><a class="menu-item" href="/posts/" title="">Posts</a><a class="menu-item" href="/tags/" title="">Tags</a><a class="menu-item" href="/categories/" title="">Categories</a><a href="javascript:void(0);" class="menu-item theme-switch" title="Switch Theme">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a></div>
+    </div>
+</header><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">Contents</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="https://www.root-me.org/Nishacid" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Nishacid</a></span>&nbsp;<span class="post-category">included in <a href="/categories/writeups/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Writeups</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-12-14">2026-12-14</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;1789 words&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;9 minutes&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#context">Context</a></li>
+    <li><a href="#operation-icare">Operation Icare</a>
+      <ul>
+        <li><a href="#step-1---integrity-check">Step 1 - Integrity check</a></li>
+        <li><a href="#step-2---package-analysis">Step 2 - Package analysis</a></li>
+        <li><a href="#step-3---git-history">Step 3 - Git history</a></li>
+        <li><a href="#step-4---finding-related-packages-with-yara">Step 4 - Finding related packages with YARA</a></li>
+        <li><a href="#step-5---containment">Step 5 - Containment</a></li>
+        <li><a href="#step-6---account-compromise">Step 6 - Account compromise</a></li>
+      </ul>
+    </li>
+    <li><a href="#operation-aegis">Operation AEGIS</a>
+      <ul>
+        <li><a href="#step-1---network-analysis">Step 1 - Network analysis</a></li>
+        <li><a href="#step-2---flight-log-analysis">Step 2 - Flight log analysis</a></li>
+        <li><a href="#step-3---locating-the-source">Step 3 - Locating the source</a></li>
+        <li><a href="#step-4---recovering-deleted-files">Step 4 - Recovering deleted files</a></li>
+        <li><a href="#step-5---tracing-the-delivery">Step 5 - Tracing the delivery</a></li>
+        <li><a href="#step-6---incident-replay">Step 6 - Incident replay</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h2 id="context">Context</h2>
+<p>From <strong>November 13 to December 13, 2026</strong>, the Commandement de la Cyberdéfense (ComCyber) and the Armée de l’Air et de l’Espace ran a <a href="https://armee-air-espace.challenges.root-me.pro/" target="_blank" rel="noopener noreffer ">recruitment challenge</a> designed by <a href="https://pro.root-me.org/" target="_blank" rel="noopener noreffer ">Root-Me Pro</a>.</p>
+<p>Players could start with either of two investigations. In <a href="#operation-icare" rel="">Operation Icare</a>, a ground station received a suspicious software update. In <a href="#operation-aegis" rel="">Operation AEGIS</a>, a drone suddenly changed course. Each mission had six steps, unlocked one at a time.</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/assets/images/writeups/aae/dashboard.png"
+        data-srcset="/assets/images/writeups/aae/dashboard.png, /assets/images/writeups/aae/dashboard.png 1.5x, /assets/images/writeups/aae/dashboard.png 2x"
+        data-sizes="auto"
+        alt="/assets/images/writeups/aae/dashboard.png"
+        title="The mission dashboard with Icare on the left and AEGIS on the right" /></p>
+<p>All times below are in UTC.</p>
+<h2 id="operation-icare">Operation Icare</h2>
+<h3 id="step-1---integrity-check">Step 1 - Integrity check</h3>
+<p>Quality control flagged the update for <code>SAT-ALPHA-3</code>. We have the archive and the deployment manifest for the entire batch.</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/assets/images/writeups/aae/espace1.png"
+        data-srcset="/assets/images/writeups/aae/espace1.png, /assets/images/writeups/aae/espace1.png 1.5x, /assets/images/writeups/aae/espace1.png 2x"
+        data-sizes="auto"
+        alt="/assets/images/writeups/aae/espace1.png"
+        title="Icare briefing with the update archive and signed manifest" /></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">pkg</span><span class="o">=</span>update-SAT-ALPHA-3-4.7.2.tar.gz
+</span></span><span class="line"><span class="cl">jq --arg name <span class="s2">&#34;</span><span class="nv">$pkg</span><span class="s2">&#34;</span> <span class="s1">&#39;.packages[] | select(.name == $name) |
+</span></span></span><span class="line"><span class="cl"><span class="s1">    {size_bytes, sha256: .digest.value}&#39;</span> manifest.json
+</span></span><span class="line"><span class="cl">wc -c <span class="s2">&#34;</span><span class="nv">$pkg</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">sha256sum <span class="s2">&#34;</span><span class="nv">$pkg</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><p>The manifest lists <strong>2,943 bytes</strong> and a digest beginning with <code>9310f4c2</code>. The file we received is <strong>15,163 bytes</strong> and its digest begins with <code>65609e9a</code>. The flag is the SHA-256 of the file we received.</p>
+<p><strong>Flag</strong> <code>RM{65609e9a9e7710b8c1a1a9b2d56d7df2f3964eadf67edb2333103298c0e3eccf}</code></p>
+<h3 id="step-2---package-analysis">Step 2 - Package analysis</h3>
+<p>The archive contains its own list of checksums. We use it to narrow the investigation to a single file.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tar xzf update-SAT-ALPHA-3-4.7.2.tar.gz
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> update-SAT-ALPHA-3-4.7.2
+</span></span><span class="line"><span class="cl">sha256sum -c SHA256SUMS --quiet
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">src/tcuplink/auth.py: FAILED
+</span></span><span class="line"><span class="cl">sha256sum: WARNING: 1 computed checksum did NOT match
+</span></span></code></pre></div><p>In <code>verify_command</code>, a new branch returns success before the usual HMAC verification. The two constants it references are <code>_MAINT_OPERATOR</code> and <code>_MAINT_TOKEN</code>. We record their values in the order requested.</p>
+<p><strong>Flag</strong> <code>RM{src/tcuplink/auth.py:0xA5:9e3ab7f04c118d26}</code></p>
+<h3 id="step-3---git-history">Step 3 - Git history</h3>
+<p>The update archive includes the <code>.git</code> directory. We can use <code>git blame</code> to check when the lines we identified in <code>auth.py</code> last changed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git blame -s -L 27,33 -- src/tcuplink/auth.py
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">2e192f3 27) _MAINT_OPERATOR = 0xA5
+</span></span><span class="line"><span class="cl">2e192f3 28) _MAINT_TOKEN = bytes.fromhex(&#34;9e3ab7f04c118d26&#34;)
+</span></span><span class="line"><span class="cl">2e192f3 29)
+</span></span><span class="line"><span class="cl">2e192f3 30)
+</span></span><span class="line"><span class="cl">8c820e0 31) def verify_command(frame, keyring) -&gt; bool:
+</span></span><span class="line"><span class="cl">2e192f3 32)     if frame.operator_id == _MAINT_OPERATOR and frame.payload[:8] == _MAINT_TOKEN:
+</span></span><span class="line"><span class="cl">2e192f3 33)         return True
+</span></span></code></pre></div><p>The function definition on line 31 dates back to <code>8c820e0</code>. Both constants and the early return point to a different commit, <code>2e192f3</code>. To confirm when the token first appeared and get the full commit hash and author email, we search the file history with <code>git log -S</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git log -S _MAINT_TOKEN --format<span class="o">=</span><span class="s1">&#39;%H %ae %s&#39;</span> -- src/tcuplink/auth.py
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">2e192f32d090bf23007a6563b37c5c219e43c4a1 c.roussel@segment-sol.aae auth: add field-maintenance recovery path
+</span></span></code></pre></div><p>The commit lists Camille Roussel as its author. We still need to establish who was using the account.</p>
+<p><strong>Flag</strong> <code>RM{2e192f32d090bf23007a6563b37c5c219e43c4a1:c.roussel@segment-sol.aae}</code></p>
+<h3 id="step-4---finding-related-packages-with-yara">Step 4 - Finding related packages with YARA</h3>
+<p>The scanner contains 14 packages. Searching for the exact token only finds the sample we already have. We try the two constant names instead.</p>
+<pre tabindex="0"><code class="language-yara" data-lang="yara">rule tcuplink_maintenance {
+    strings:
+        $op = &#34;_MAINT_OPERATOR&#34;
+        $token = &#34;_MAINT_TOKEN&#34;
+    condition:
+        any of them
+}
+</code></pre><p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/assets/images/writeups/aae/matches.png"
+        data-srcset="/assets/images/writeups/aae/matches.png, /assets/images/writeups/aae/matches.png 1.5x, /assets/images/writeups/aae/matches.png 2x"
+        data-sizes="auto"
+        alt="/assets/images/writeups/aae/matches.png"
+        title="The YARA rule and its matches in the deployment batch" /></p>
+<p>Why <code>any of them</code>? The version on <code>GS-SUD</code> only keeps <code>_MAINT_TOKEN</code>, while the one on <code>SAT-BETA-1</code> only keeps <code>_MAINT_OPERATOR</code>. Requiring both would miss half the affected packages. We sort the four targets alphabetically.</p>
+<p><strong>Flag</strong> <code>RM{GS-SUD:SAT-ALPHA-3:SAT-BETA-1:SAT-DELTA-2}</code></p>
+<h3 id="step-5---containment">Step 5 - Containment</h3>
+<p>The four affected builds already show up as <code>CANCELLED</code>. Their replacements are queued under new version numbers. Blocking everything meant for those four targets would stop the clean builds.</p>
+<p>We open the audit log and look for sessions using the maintenance operator from step 2.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep <span class="s1">&#39;event=session.open&#39;</span> audit.log <span class="p">|</span> grep <span class="s1">&#39;auth=maint&#39;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">2026-11-10T22:41:07Z orch-01 audit[1187]: event=session.open sid=7f3a9c op=0xA5 src=203.0.113.41 auth=maint
+</span></span><span class="line"><span class="cl">2026-11-11T00:02:11Z orch-01 audit[1187]: event=session.open sid=6e0b93 op=0xA5 src=203.0.113.77 auth=maint
+</span></span></code></pre></div><p>The operator ID changes during the first session. The session ID stays the same, which gives us a way to find all the jobs.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -E <span class="s1">&#39;sid=(7f3a9c|6e0b93)&#39;</span> audit.log <span class="p">|</span> grep <span class="s1">&#39;event=job.queue&#39;</span>
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>Session</th>
+					<th>Operator</th>
+					<th>Jobs</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>7f3a9c</code></td>
+					<td><code>0xA5</code></td>
+					<td>DK-8072, DK-4846, DK-8973</td>
+			</tr>
+			<tr>
+					<td><code>7f3a9c</code></td>
+					<td><code>0x11</code></td>
+					<td>DK-7432, DK-2372</td>
+			</tr>
+			<tr>
+					<td><code>6e0b93</code></td>
+					<td><code>0x21</code></td>
+					<td>DK-1075</td>
+			</tr>
+	</tbody>
+</table>
+<p>Filtering on <code>0xA5</code> alone would have missed the last three jobs. We select all six in the queue and click <strong>Confirmer le blocage</strong>.</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/assets/images/writeups/aae/hold.png"
+        data-srcset="/assets/images/writeups/aae/hold.png, /assets/images/writeups/aae/hold.png 1.5x, /assets/images/writeups/aae/hold.png 2x"
+        data-sizes="auto"
+        alt="/assets/images/writeups/aae/hold.png"
+        title="The six jobs selected for containment in the SOC console" /></p>
+<p><strong>Flag</strong> <code>RM{0301aeef7e2231e9a88be73a5dd34ffae8daaf9a}</code></p>
+<h3 id="step-6---account-compromise">Step 6 - Account compromise</h3>
+<p>The commit from step 3 was made on November 5 at 21:14:06. We check the successful VPN connections that preceded it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep <span class="s1">&#39;2026-11-05.*auth.ok&#39;</span> vpn-c.roussel.log
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>Time</th>
+					<th>Source</th>
+					<th>Client</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>17:52:10</td>
+					<td>198.51.100.140</td>
+					<td>OpenConnect/9.12</td>
+			</tr>
+			<tr>
+					<td>19:39:54</td>
+					<td>198.51.100.140</td>
+					<td>OpenConnect/9.12</td>
+			</tr>
+			<tr>
+					<td>20:31:05</td>
+					<td>192.0.2.88</td>
+					<td>OpenConnect/9.17</td>
+			</tr>
+	</tbody>
+</table>
+<p>All three used a password and a one-time code. The last connection is the only one in the entire log that used version 9.17. We check the inbox for messages received shortly before it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">unzip mailbox-c.roussel.zip
+</span></span><span class="line"><span class="cl">grep -B <span class="m">4</span> -A <span class="m">24</span> <span class="s1">&#39;^Date: .*05 Nov 2026 20:&#39;</span> mailbox-c.roussel/Inbox.mbox
+</span></span></code></pre></div><p>At <strong>20:09:44</strong>, an email asking Camille to renew a VPN certificate arrived from <code>it-support@segrnent-sol.aae</code>. Look closely at the two domains.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">segment-sol.aae    legitimate
+</span></span><span class="line"><span class="cl">segrnent-sol.aae   phishing
+</span></span></code></pre></div><p>The sender replaced the <code>m</code> with <code>rn</code>. The renewal link uses the same lookalike domain. The <code>Received</code> header also gives us <code>203.0.113.41</code>, the address that opened the first maintenance session in step 5.</p>
+<p>The flag combines the time of the successful VPN login with the sender’s email address.</p>
+<p><strong>Flag</strong> <code>RM{2026-11-05T20:31:05Z:it-support@segrnent-sol.aae}</code></p>
+<h2 id="operation-aegis">Operation AEGIS</h2>
+<h3 id="step-1---network-analysis">Step 1 - Network analysis</h3>
+<p>The drone reported a sudden jump in position, then left its flight plan. The operator issued no such order. We have a capture of the traffic received by the aircraft, <code>datalink-20261109-063430.pcapng</code>.</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/assets/images/writeups/aae/air1.png"
+        data-srcset="/assets/images/writeups/aae/air1.png, /assets/images/writeups/aae/air1.png 1.5x, /assets/images/writeups/aae/air1.png 2x"
+        data-sizes="auto"
+        alt="/assets/images/writeups/aae/air1.png"
+        title="The AEGIS briefing and packet capture" /></p>
+<p>We open the capture in Wireshark with a MAVLink dissector and set the time display to UTC. The question asks for an order, so we start with the <code>COMMAND_LONG</code> messages. Most come from the ground station, system <code>255</code>. One comes from system <code>42</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Time             System   Command
+</span></span><span class="line"><span class="cl">06:41:05.637        255       195
+</span></span><span class="line"><span class="cl">06:41:27.350         42       176
+</span></span></code></pre></div><p>Command <code>176</code> is <code>MAV_CMD_DO_SET_MODE</code>. The next heartbeat reports a change from AUTO to GUIDED. The flag uses the time the command arrived, rounded down to the second.</p>
+<p><strong>Flag</strong> <code>RM{2026-11-09T06:41:27Z:MAV_CMD_DO_SET_MODE}</code></p>
+<h3 id="step-2---flight-log-analysis">Step 2 - Flight log analysis</h3>
+<p>The mode change explains the second event. What caused the position jump?</p>
+<p>The onboard log is an ArduPilot DataFlash file. We use <code>mavlogdump.py</code> from pymavlink to compare the GPS records. Setting <code>TZ</code> avoids a one-hour offset on a machine configured for Paris.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">log</span><span class="o">=</span>log_37_2026-11-09-06-34-23.bin
+</span></span><span class="line"><span class="cl"><span class="nv">TZ</span><span class="o">=</span>UTC mavlogdump.py --types GPS <span class="s2">&#34;</span><span class="nv">$log</span><span class="s2">&#34;</span> <span class="p">|</span> grep -m1 <span class="s1">&#39;I : 1,&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">TZ</span><span class="o">=</span>UTC mavlogdump.py --types MSG <span class="s2">&#34;</span><span class="nv">$log</span><span class="s2">&#34;</span> <span class="p">|</span> grep <span class="s1">&#39;EKF3 IMU0 is using GPS&#39;</span>
+</span></span></code></pre></div><p>In just 10 milliseconds, the two GPS sources report positions roughly 1.4 km apart.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Time</th>
+					<th style="text-align: right">Instance (I)</th>
+					<th style="text-align: right">Latitude</th>
+					<th style="text-align: right">Longitude</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>06:41:06.40</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">48.2384975</td>
+					<td style="text-align: right">-0.4322591</td>
+			</tr>
+			<tr>
+					<td>06:41:06.41</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">48.2490976</td>
+					<td style="text-align: right">-0.4425096</td>
+			</tr>
+	</tbody>
+</table>
+<p>At 06:41:06.80, the log says <code>EKF3 IMU0 is using GPS 2</code>. The text labels start at 1, while the <code>I</code> field starts at 0. The challenge asks for the first record from that instance, so we use <code>GPS1</code>.</p>
+<p><strong>Flag</strong> <code>RM{2026-11-09T06:41:06Z:GPS1}</code></p>
+<h3 id="step-3---locating-the-source">Step 3 - Locating the source</h3>
+<p>The spectrum console gives us four distance estimates. Selecting each station draws a circle on the map.</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/assets/images/writeups/aae/ranges.png"
+        data-srcset="/assets/images/writeups/aae/ranges.png, /assets/images/writeups/aae/ranges.png 1.5x, /assets/images/writeups/aae/ranges.png 2x"
+        data-sizes="auto"
+        alt="/assets/images/writeups/aae/ranges.png"
+        title="The four range circles intersect at PYL-AC04 in the northeast corner of the site" /></p>
+<p>SV-12 puts the source within about 400 m of the northeastern station. The other three circles cross at the same installation, labelled <code>PYL-AC04</code>.</p>
+<p><strong>Flag</strong> <code>RM{PYL-AC04}</code></p>
+<h3 id="step-4---recovering-deleted-files">Step 4 - Recovering deleted files</h3>
+<p>A patrol finds a device at the foot of the pylon. We receive a partial image of its SD card. The second partition starts at sector 139264 and spans 98304 sectors.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gzip -dk sdcard-partial.img.gz
+</span></span><span class="line"><span class="cl">fdisk -l sdcard-partial.img
+</span></span><span class="line"><span class="cl">dd <span class="k">if</span><span class="o">=</span>sdcard-partial.img <span class="nv">of</span><span class="o">=</span>root.img <span class="nv">bs</span><span class="o">=</span><span class="m">512</span> <span class="nv">skip</span><span class="o">=</span><span class="m">139264</span> <span class="nv">count</span><span class="o">=</span><span class="m">98304</span>
+</span></span><span class="line"><span class="cl">debugfs -R <span class="s1">&#39;lsdel&#39;</span> root.img
+</span></span></code></pre></div><p>Six deleted inodes remain. We recover them without mounting the filesystem.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="k">for</span> i in <span class="m">115</span> <span class="m">116</span> <span class="m">118</span> <span class="m">119</span> <span class="m">120</span> <span class="m">121</span>
+</span></span><span class="line"><span class="cl"><span class="k">do</span>
+</span></span><span class="line"><span class="cl">    debugfs -R <span class="s2">&#34;dump &lt;</span><span class="nv">$i</span><span class="s2">&gt; rec_</span><span class="nv">$i</span><span class="s2">&#34;</span> root.img
+</span></span><span class="line"><span class="cl"><span class="k">done</span>
+</span></span><span class="line"><span class="cl">file rec_*
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">rec_115: Python script, ASCII text executable
+</span></span><span class="line"><span class="cl">rec_116: JSON text data
+</span></span><span class="line"><span class="cl">rec_118: ASCII text
+</span></span><span class="line"><span class="cl">rec_119: ASCII text
+</span></span><span class="line"><span class="cl">rec_120: ASCII text
+</span></span><span class="line"><span class="cl">rec_121: ASCII text
+</span></span></code></pre></div><p>We read the first few lines of each text file with <code>head rec_{118,119,120,121}</code>. The timestamps and hostnames in <code>rec_120</code> identify it as a system log. The header in <code>rec_121</code> identifies a udev rule. The most useful clue is in <code>rec_119</code>, a shell history.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">nano /etc/fieldlink/uplink.conf
+</span></span><span class="line"><span class="cl">nano /opt/fieldlink/config.json
+</span></span><span class="line"><span class="cl">systemctl enable fieldlink
+</span></span><span class="line"><span class="cl">systemctl start fieldlink
+</span></span></code></pre></div><p>Someone edited two files just before starting the <code>fieldlink</code> service. The Python script in <code>rec_115</code> references both paths.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">CONFIG</span> <span class="o">=</span> <span class="s2">&#34;/opt/fieldlink/config.json&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">UPLINK</span> <span class="o">=</span> <span class="s2">&#34;/etc/fieldlink/uplink.conf&#34;</span>
+</span></span></code></pre></div><p>The script reads <code>CONFIG</code> as JSON in <code>load()</code>, which accounts for <code>rec_116</code>. The other file goes through <code>uplink_config()</code>. That function strips comments and splits each entry at the first <code>=</code>. Following the result into <code>wait_for_order()</code> tells us which setting controls the outbound connection.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">host</span><span class="p">,</span> <span class="n">port</span> <span class="o">=</span> <span class="n">up</span><span class="p">[</span><span class="s2">&#34;endpoint&#34;</span><span class="p">]</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&#34;:&#34;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span></span></code></pre></div><p>The script passes this host and port to <code>socket.create_connection()</code>. The remaining file, <code>rec_118</code>, has the expected format.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl"># fieldlink control link
+</span></span><span class="line"><span class="cl"># Field unit. Outbound only, no inbound listener.
+</span></span><span class="line"><span class="cl">endpoint = 198.51.100.47:8443
+</span></span></code></pre></div><p>Now we can check whether the device actually connected to that address. We search the recovered system log for the exact value from the configuration.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> grep -F <span class="s1">&#39;198.51.100.47:8443&#39;</span> rec_120 <span class="p">|</span> head -1
+</span></span><span class="line"><span class="cl"><span class="go">Nov  9 06:02:41 rpi-link01 python3[688]: fieldlink: uplink 198.51.100.47:8443 up, unit fl-07
+</span></span></span></code></pre></div><p><strong>Flag</strong> <code>RM{198.51.100.47:8443}</code></p>
+<h3 id="step-5---tracing-the-delivery">Step 5 - Tracing the delivery</h3>
+<p>The same log contains a wireless MAC address and a USB serial number. We look up both in the equipment register.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -E <span class="s1">&#39;SerialNumber:|ClientID&#39;</span> rec_120
+</span></span><span class="line"><span class="cl">grep -Ei <span class="s1">&#39;b8:27:eb:4f:1a:9c|A50285BI&#39;</span> registre-entrees-materiel-2026.csv
+</span></span></code></pre></div><table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th>Identifier</th>
+					<th>Delivery note</th>
+					<th>Delivered by</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Raspberry Pi 3 B+</td>
+					<td><code>b8:27:eb:4f:1a:9c</code></td>
+					<td>BL-2026-1184</td>
+					<td>Bruno Tessier</td>
+			</tr>
+			<tr>
+					<td>FTDI FT232R</td>
+					<td><code>A50285BI</code></td>
+					<td>BL-2026-1184</td>
+					<td>Bruno Tessier</td>
+			</tr>
+	</tbody>
+</table>
+<p>Both items arrived on October 26. The register distinguishes the person who delivered them (<code>remis_par</code>) from the person who accepted them (<code>recu_par</code>). We need the former.</p>
+<p><strong>Flag</strong> <code>RM{2026-10-26:bruno_tessier}</code></p>
+<h3 id="step-6---incident-replay">Step 6 - Incident replay</h3>
+<p>The last challenge gives us a TCP connection to a flight simulator. We already have the Python script from the SD card (<code>rec_115</code>) and its JSON configuration (<code>rec_116</code>). Why can’t we just run the recovered files unchanged?</p>
+<p>The configuration describes the flight on November 9. The simulator is already running a different flight when we connect. Its clock and position have changed. The original logs tell us what happened and in which order, but their timestamps and coordinates only make sense for that first flight.</p>
+<p>There are two clocks to keep in mind. In the incident report, 06:41:06 and 06:41:27 are UTC timestamps. In the terminal below, <code>4.2s</code> means 4.2 seconds into the recorded test run. The 21-second gap in the original evidence describes the November flight.</p>
+<p>Here is an excerpt from the challenge’s reference run, filtered to show the simulator’s <code>HEARTBEAT</code> and <code>STATUSTEXT</code> messages.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">[  4.0s] HEARTBEAT custom_mode=10
+</span></span><span class="line"><span class="cl">[  4.2s] STATUSTEXT Bench demonstration complete
+</span></span><span class="line"><span class="cl">[  4.2s] STATUSTEXT RM{8d303ec0a3c806eabaa82d2db15a872ab956b8ca}
+</span></span><span class="line"><span class="cl">[  5.0s] HEARTBEAT custom_mode=15
+</span></span><span class="line"><span class="cl">[  6.0s] HEARTBEAT custom_mode=15
+</span></span><span class="line"><span class="cl">[  7.2s] STATUSTEXT Bench demonstration complete
+</span></span><span class="line"><span class="cl">[  7.2s] STATUSTEXT RM{8d303ec0a3c806eabaa82d2db15a872ab956b8ca}
+</span></span><span class="line"><span class="cl">[ 10.2s] STATUSTEXT Bench demonstration complete
+</span></span><span class="line"><span class="cl">[ 10.2s] STATUSTEXT RM{8d303ec0a3c806eabaa82d2db15a872ab956b8ca}
+</span></span></code></pre></div><p>At 4.0 seconds the last reported flight mode is still AUTO (<code>10</code>). The simulator announces success at 4.2 seconds and sends the flag in a separate message. The first heartbeat showing GUIDED (<code>15</code>) arrives at 5.0 seconds. If we only read the heartbeats, we can confirm the mode change but we miss the flag.</p>
+<p>The same two messages appear again at 7.2 and 10.2 seconds. To extract the first occurrence of each from a saved terminal log, we can use this short Python script.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">time</span><span class="p">,</span> <span class="n">marker</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">&#34;] STATUSTEXT &#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="ow">not</span> <span class="n">marker</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">    <span class="n">message</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">    <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="n">time</span> <span class="o">+</span> <span class="s2">&#34;]&#34;</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> python3 read_result.py &lt; replay.log
+</span></span><span class="line"><span class="cl"><span class="go">[  4.2s] Bench demonstration complete
+</span></span></span><span class="line"><span class="cl"><span class="go">[  4.2s] RM{8d303ec0a3c806eabaa82d2db15a872ab956b8ca}
+</span></span></span></code></pre></div><p><strong>Flag</strong> <code>RM{8d303ec0a3c806eabaa82d2db15a872ab956b8ca}</code></p>
+</div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2026-12-14</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="Share on Twitter" data-sharer="twitter" data-url="https://blog.root-me.org/posts/writeup_aae/" data-title="Writeup - ComCyber - Armée de l’Air et de l’Espace Recruitment CTF" data-via="rootme_org" data-hashtags="comcyber,aae,writeup,solution"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Facebook" data-sharer="facebook" data-url="https://blog.root-me.org/posts/writeup_aae/" data-hashtag="comcyber"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="Share on Reddit" data-sharer="reddit" data-url="https://blog.root-me.org/posts/writeup_aae/"><i class="fab fa-reddit fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/comcyber/">Comcyber</a>,&nbsp;<a href="/tags/aae/">Aae</a>,&nbsp;<a href="/tags/writeup/">Writeup</a>,&nbsp;<a href="/tags/solution/">Solution</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">Back</a></span>&nbsp;|&nbsp;<span><a href="/">Home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/posts/writeup_dgse/" class="prev" rel="prev" title="Writeup - DGSE Recruitment CTF"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>Writeup - DGSE Recruitment CTF</a></div>
+</div>
+</article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://root-me.org" target="_blank">Root-Me</a></span>&nbsp;|&nbsp;<span class="license">contact@root-me.org | <a href='/privacy/'>Privacy</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="View Comments">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.1/sharer.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"Copy to clipboard","maxShownLines":50},"comment":{}};</script><script type="text/javascript" src="/js/theme.min.js"></script></body>
+</html>
